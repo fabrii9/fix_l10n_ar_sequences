@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_journal_form_inherit_afip_sequences" model="ir.ui.view">
+        <field name="name">account.journal.form.inherit.afip.sequences</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page name="afip_sequences" string="Secuencias AFIP" invisible="not l10n_latam_use_documents">
+                    <group>
+                        <button
+                            name="action_create_afip_sequences"
+                            type="object"
+                            string="Generar Secuencias"
+                            class="oe_highlight"
+                            help="Crea automáticamente las secuencias para cada tipo de documento AFIP disponible."/>
+                    </group>
+                    <field name="l10n_ar_sequence_ids">
+                        <list editable="bottom">
+                            <field name="document_type_id" options="{'no_create': True}"/>
+                            <field name="sequence_id" options="{'no_create': False}"/>
+                        </list>
+                    </field>
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>
